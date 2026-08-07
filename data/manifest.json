@@ -1,0 +1,11 @@
+{
+  "version": "mock-1.0",
+  "generated_at": "2026-08-04",
+  "note": "Mock seed data for prototype. Replace with real CFA materials via ai/ingest.py.",
+  "counts": {
+    "level1": 18,
+    "level2": 12,
+    "level3": 9,
+    "knowledge_cards": 4
+  }
+}

@@ -1,0 +1,66 @@
+[
+  {
+    "id": "L1-K-000001",
+    "level": 1,
+    "topic": "Quantitative Methods",
+    "subtopic": "Time Value of Money",
+    "title": "Ordinary Annuity vs Annuity Due",
+    "summary": "普通年金期末支付，现值 = PMT×[1-(1+r)^-n]/r；到期年金期初支付，现值 = 普通年金×(1+r)。",
+    "key_formulas": [
+      "PV_ordinary = PMT × [1-(1+r)^-n]/r",
+      "PV_due = PV_ordinary × (1+r)"
+    ],
+    "common_pitfalls": [
+      "混淆期初/期末支付",
+      "把年金现值当成永续年金"
+    ],
+    "source_ref": "L1-Q-000101"
+  },
+  {
+    "id": "L2-K-000002",
+    "level": 2,
+    "topic": "Equity Investments",
+    "subtopic": "Dividend Discount Models",
+    "title": "Gordon Growth Model (GGM)",
+    "summary": "P0 = D1/(r-g)，适用于永续、稳定增长的股权估值；要求 g < r。",
+    "key_formulas": [
+      "P0 = D1/(r-g)",
+      "D1 = D0×(1+g)"
+    ],
+    "common_pitfalls": [
+      "忘记 g 必须小于 r",
+      "误用 D0 而非 D1"
+    ],
+    "source_ref": "L2-Q-000201"
+  },
+  {
+    "id": "L2-K-000003",
+    "level": 2,
+    "topic": "Fixed Income",
+    "subtopic": "Duration and Convexity",
+    "title": "Duration & Convexity Price Approximation",
+    "summary": "价格变动 ≈ -久期×Δy + 0.5×凸性×Δy²；久期衡量利率敏感性，凸性修正久期的线性近似误差。",
+    "key_formulas": [
+      "ΔP/P ≈ -D_mod×Δy + 0.5×C×Δy²"
+    ],
+    "common_pitfalls": [
+      "忽略凸性修正导致大幅波动时误差大",
+      "混淆麦考利久期与修正久期"
+    ],
+    "source_ref": "L2-Q-000203"
+  },
+  {
+    "id": "L3-K-000004",
+    "level": 3,
+    "topic": "Portfolio Management",
+    "subtopic": "IPS Construction",
+    "title": "IPS Constraints Framework",
+    "summary": "约束条件五大类：流动性(Liquidity)、时间跨度(Time Horizon)、税收(Tax)、法律/监管(Legal)、特殊情形(Unique)。",
+    "key_formulas": [],
+    "common_pitfalls": [
+      "遗漏税收或特殊情形约束",
+      "把目标与约束混淆"
+    ],
+    "source_ref": "L3-Q-000301"
+  }
+]

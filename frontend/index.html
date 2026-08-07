@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CFA 金融宝典</title>
+<style>
+  :root {
+    --navy: #1f3a5f; --blue: #2f6fed; --ink: #1f2733; --muted: #6b7280;
+    --bg: #f5f7fa; --card: #ffffff; --line: #e5e9f0;
+    --green: #15803d; --greenbg: #ecfdf3; --red: #b91c1c; --redbg: #fef2f2;
+    --amber: #b45309; --amberbg: #fffbeb;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+         background: var(--bg); color: var(--ink); }
+  header { background: linear-gradient(120deg, var(--navy), #2f6fed); color: #fff; padding: 18px 28px; }
+  header h1 { margin: 0; font-size: 22px; letter-spacing: 1px; }
+  header p { margin: 4px 0 0; font-size: 13px; opacity: .85; }
+  nav { display: flex; gap: 4px; background: #fff; border-bottom: 1px solid var(--line); padding: 0 16px; flex-wrap: wrap; }
+  nav button { background: none; border: none; padding: 12px 16px; cursor: pointer; font-size: 14px; color: var(--muted); border-bottom: 3px solid transparent; }
+  nav button.active { color: var(--blue); border-bottom-color: var(--blue); font-weight: 600; }
+  main { max-width: 960px; margin: 0 auto; padding: 22px; }
+  .section { display: none; }
+  .section.active { display: block; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin-bottom: 16px; box-shadow: 0 1px 2px rgba(16,24,40,.04); }
+  .controls { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 16px; }
+  label { font-size: 12px; color: var(--muted); display: block; margin-bottom: 4px; }
+  select, input, textarea { font-size: 14px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+  textarea { width: 100%; min-height: 70px; resize: vertical; }
+  button.primary { background: var(--blue); color: #fff; border: none; padding: 9px 18px; border-radius: 8px; cursor: pointer; font-size: 14px; }
+  button.primary:hover { filter: brightness(1.05); }
+  button.ghost { background: #fff; border: 1px solid var(--line); padding: 8px 14px; border-radius: 8px; cursor: pointer; }
+  .q { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; }
+  .q h4 { margin: 0 0 8px; font-size: 15px; }
+  .meta { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+  .opt { display: block; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; margin: 6px 0; cursor: pointer; }
+  .opt:hover { border-color: var(--blue); }
+  .opt input { margin-right: 8px; }
+  .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; }
+  .badge.ok { background: var(--greenbg); color: var(--green); }
+  .badge.no { background: var(--redbg); color: var(--red); }
+  .result { border-left: 4px solid var(--line); padding: 10px 12px; margin-top: 10px; background: #fafbfc; border-radius: 8px; }
+  .result.ok { border-left-color: var(--green); }
+  .result.no { border-left-color: var(--red); }
+  .summary { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
+  .score-big { font-size: 30px; font-weight: 700; }
+  .pill { background: var(--amberbg); color: var(--amber); padding: 4px 10px; border-radius: 8px; font-size: 13px; }
+  .weak { background: var(--redbg); border: 1px solid #fecaca; border-radius: 8px; padding: 10px 12px; margin-top: 8px; }
+  .tree, .tree ul { list-style: none; padding-left: 18px; }
+  .tree li { padding: 3px 0; }
+  .kcard { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; }
+  .kcard h4 { margin: 0 0 6px; }
+  .formula { font-family: ui-monospace, Menlo, Consolas, monospace; background: #f3f4f6; padding: 2px 6px; border-radius: 6px; }
+  .md h1, .md h2, .md h3 { margin: 14px 0 8px; }
+  .md code { background: #f3f4f6; padding: 1px 5px; border-radius: 5px; }
+  .md ul { padding-left: 20px; }
+  .md p { line-height: 1.6; }
+  .hint { font-size: 13px; color: var(--muted); }
+  .real-item { cursor: pointer; }
+  .real-detail { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); }
+  .real-item.open .real-detail { display: block; }
+  a.link { color: var(--blue); cursor: pointer; }
+  /* ---- AI 助教聊天 ---- */
+  #chat-box { max-height: 470px; overflow-y: auto; padding: 6px 2px; margin-bottom: 6px; }
+  .msg { display: flex; margin: 10px 0; }
+  .msg.user { justify-content: flex-end; }
+  .msg.assistant { justify-content: flex-start; }
+  .bubble { max-width: 80%; padding: 10px 14px; border-radius: 14px; line-height: 1.65; white-space: pre-wrap; word-break: break-word; }
+  .msg.user .bubble { background: var(--blue); color: #fff; border-bottom-right-radius: 4px; }
+  .msg.assistant .bubble { background: #eef2f8; border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+  .bubble.typing { color: var(--muted); font-style: italic; }
+  .srcs { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .src { font-size: 11px; background: var(--amberbg); color: var(--amber); padding: 2px 8px; border-radius: 999px; }
+  #chat-input { flex: 1; min-height: 48px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>📘 CFA 金融宝典</h1>
+  <p>按级别随机组题 → 智能判分 → 弱项诊断 · 框架梳理 / 百题精练 / 核心知识 / 考点速讲 / 真题 / 导学包</p>
+</header>
+
+<nav id="nav">
+  <button data-tab="quiz" class="active">百题精练</button>
+  <button data-tab="real">真题</button>
+  <button data-tab="framework">框架梳理</button>
+  <button data-tab="core">核心知识</button>
+  <button data-tab="quick">考点速讲</button>
+  <button data-tab="guide">导学包</button>
+  <button data-tab="chat">AI 助教</button>
+</nav>
+
+<main>
+  <!-- 百题精练 -->
+  <section id="quiz" class="section active">
+    <div class="card">
+      <div class="controls">
+        <div><label>级别</label><select id="q-level">
+          <option value="1">Level 1</option><option value="2">Level 2</option><option value="3">Level 3</option>
+        </select></div>
+        <div><label>题量</label><input id="q-count" type="number" value="10" min="1" max="50" style="width:80px"></div>
+        <div><label>学科（可选）</label><select id="q-topic"><option value="">全部</option></select></div>
+        <button class="primary" id="gen-btn">生成试卷</button>
+      </div>
+      <div class="hint" id="q-note">选择级别与题量，点击「生成试卷」开始刷题。</div>
+    </div>
+    <form id="quiz-form"></form>
+    <div id="quiz-actions" style="display:none;margin:8px 0 18px;">
+      <button class="primary" id="submit-btn">提交判分</button>
+    </div>
+    <div id="quiz-result"></div>
+  </section>
+
+  <!-- 真题 -->
+  <section id="real" class="section">
+    <div class="card">
+      <div class="controls">
+        <div><label>级别</label><select id="r-level">
+          <option value="1">Level 1</option><option value="2">Level 2</option><option value="3">Level 3</option>
+        </select></div>
+        <div><label>关键词</label><input id="r-q" placeholder="如 TVM / duration / IPS" style="width:200px"></div>
+        <button class="primary" id="r-btn">检索真题</button>
+      </div>
+    </div>
+    <div id="real-list"></div>
+  </section>
+
+  <!-- 框架梳理 -->
+  <section id="framework" class="section">
+    <div class="card">
+      <div class="controls">
+        <div><label>级别</label><select id="f-level">
+          <option value="1">Level 1</option><option value="2">Level 2</option><option value="3">Level 3</option>
+        </select></div>
+        <button class="primary" id="f-btn">加载知识框架</button>
+      </div>
+    </div>
+    <div id="framework-tree" class="card"></div>
+  </section>
+
+  <!-- 核心知识 -->
+  <section id="core" class="section">
+    <div class="card">
+      <div class="controls">
+        <div><label>级别</label><select id="c-level">
+          <option value="1">Level 1</option><option value="2">Level 2</option><option value="3">Level 3</option>
+        </select></div>
+        <button class="primary" id="c-btn">加载核心知识</button>
+      </div>
+    </div>
+    <div id="core-list"></div>
+  </section>
+
+  <!-- 考点速讲 -->
+  <section id="quick" class="section">
+    <div class="card">
+      <div class="controls">
+        <div><label>级别</label><select id="k-level">
+          <option value="1">Level 1</option><option value="2">Level 2</option><option value="3">Level 3</option>
+        </select></div>
+        <div><label>学科（可选）</label><select id="k-topic"><option value="">随机</option></select></div>
+        <button class="primary" id="k-btn">生成速讲</button>
+      </div>
+    </div>
+    <div id="quick-md" class="card md"></div>
+  </section>
+
+  <!-- 导学包 -->
+  <section id="guide" class="section">
+    <div class="card">
+      <div class="controls">
+        <div><label>级别</label><select id="g-level">
+          <option value="1">Level 1</option><option value="2">Level 2</option><option value="3">Level 3</option>
+        </select></div>
+        <button class="primary" id="g-btn">生成导学包</button>
+      </div>
+    </div>
+    <div id="guide-md" class="card md"></div>
+  </section>
+
+  <!-- AI 助教 -->
+  <section id="chat" class="section">
+    <div class="card">
+      <div id="chat-mode" class="hint">正在检测对话模式…</div>
+      <div id="chat-box"></div>
+      <div class="controls" style="margin-top:12px; align-items:stretch;">
+        <textarea id="chat-input" placeholder="向 AI 助教提问，如：什么是 WACC？公司治理有哪些机制？duration 怎么理解？"></textarea>
+        <button class="primary" id="chat-send">发送</button>
+      </div>
+      <div class="hint">Enter 发送，Shift+Enter 换行。配置大模型密钥后，本窗口切换为「大模型」真人级答疑。</div>
+    </div>
+  </section>
+</main>
+
+<script>
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+
+async function api(path, opts) {
+  const res = await fetch(path, opts);
+  if (!res.ok) { const e = await res.json().catch(()=>({})); throw new Error(e.detail || res.statusText); }
+  return res.json();
+}
+
+// ---- Tabs ----
+$$("#nav button").forEach(b => b.onclick = () => {
+  $$("#nav button").forEach(x => x.classList.remove("active"));
+  $$(".section").forEach(x => x.classList.remove("active"));
+  b.classList.add("active");
+  $("#" + b.dataset.tab).classList.add("active");
+  if (b.dataset.tab === "chat") refreshChatMode();
+});
+
+// ---- 简易 Markdown 渲染 ----
+function md(text) {
+  return text
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/^### (.*)$/gm, "<h3>$1</h3>")
+    .replace(/^## (.*)$/gm, "<h2>$1</h2>")
+    .replace(/^# (.*)$/gm, "<h1>$1</h1>")
+    .replace(/^- (.*)$/gm, "<li>$1</li>")
+    .replace(/(<li>[\s\S]*?<\/li>)/g, "<ul>$1</ul>")
+    .replace(/\n{2,}/g, "<br><br>");
+}
+
+// ---- 学科下拉填充 ----
+async function fillTopics(sel, level) {
+  const data = await api(`/api/knowledge/topics?level=${level}`);
+  const tree = data.tree || {};
+  sel.innerHTML = '<option value="">全部</option>' + Object.keys(tree).map(t => `<option>${t}</option>`).join("");
+}
+
+// ================= 百题精练 =================
+let currentQuiz = null;
+$("#q-level").onchange = () => fillTopics($("#q-topic"), $("#q-level").value);
+fillTopics($("#q-topic"), 1);
+
+$("#gen-btn").onclick = async () => {
+  const level = +$("#q-level").value, count = +$("#q-count").value, topic = $("#q-topic").value;
+  $("#quiz-form").innerHTML = "生成中…"; $("#quiz-actions").style.display = "none"; $("#quiz-result").innerHTML = "";
+  try {
+    const r = await api("/api/quiz/generate", { method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({ level, count, topic: topic||null }) });
+    currentQuiz = r;
+    $("#q-note").textContent = `共 ${r.questions.length} 题（题库可用 ${r.total_available}）${r.note ? " · " + r.note : ""}`;
+    $("#quiz-form").innerHTML = r.questions.map(renderQuestion).join("");
+    $("#quiz-actions").style.display = r.questions.length ? "block" : "none";
+  } catch(e) { $("#quiz-form").innerHTML = `<p class="hint">${e.message}</p>`; }
+};
+
+const TYPE_CN = { single_choice:"单选", multiple_choice:"多选", calculation:"计算", short_answer:"简答" };
+function renderQuestion(q, i) {
+  let body = "";
+  if (q.type === "short_answer") {
+    body = `<textarea name="a-${q.id}" placeholder="在此作答…"></textarea>`;
+  } else {
+    const multi = q.type === "multiple_choice";
+    body = (q.options||[]).map(o => {
+      const val = o.charAt(0);
+      return `<label class="opt"><input type="${multi?'checkbox':'radio'}" name="a-${q.id}" value="${val}"> ${o}</label>`;
+    }).join("");
+  }
+  const typeLabel = TYPE_CN[q.type] || q.type;
+  return `<div class="q"><h4>${i+1}. [${q.topic} / ${q.subtopic}] ${q.stem}</h4>
+    <div class="meta">${q.ai_generated ? "AI 生成 · " : ""}题型 ${typeLabel} · 难度 ${q.difficulty}</div>${body}</div>`;
+}
+
+function collectAnswers() {
+  const subs = [];
+  $$("#quiz-form .q").forEach(div => {
+    const name = div.querySelector("textarea, input")?.name;
+    if (!name) return;
+    const id = name.replace("a-", "");
+    let val = "";
+    const ta = div.querySelector("textarea");
+    if (ta) val = ta.value.trim();
+    else {
+      const checked = $$('input[name="'+name+'"]:checked');
+      val = checked.map(c => c.value).join("");
+    }
+    subs.push({ question_id: id, user_answer: val });
+  });
+  return subs;
+}
+
+$("#submit-btn").onclick = async () => {
+  const level = +$("#q-level").value;
+  const subs = collectAnswers();
+  $("#quiz-result").innerHTML = "判分中…";
+  try {
+    const r = await api("/api/quiz/grade", { method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({ level, submissions: subs }) });
+    $("#quiz-result").innerHTML = renderGrade(r);
+  } catch(e) { $("#quiz-result").innerHTML = `<p class="hint">${e.message}</p>`; }
+};
+
+function renderGrade(r) {
+  const s = r.summary;
+  const pct = (s.accuracy*100).toFixed(1);
+  let html = `<div class="card"><div class="summary">
+    <div class="score-big">${s.total_score} / ${s.total_max}</div>
+    <div><div class="pill">正确率 ${pct}%</div></div>
+    ${s.objective_accuracy!=null?`<div class="hint">客观题正确率 ${(s.objective_accuracy*100).toFixed(0)}%</div>`:""}
+    ${s.subjective_accuracy!=null?`<div class="hint">主观题正确率 ${(s.subjective_accuracy*100).toFixed(0)}%</div>`:""}
+  </div></div>`;
+  if (s.weak_topics.length) {
+    html += `<div class="card"><div class="weak"><strong>🔍 弱项诊断</strong><ul>` +
+      s.weak_topics.map(w => `<li>${w.topic} / ${w.subtopic} —— 错 ${w.missed} 题</li>`).join("") +
+      `</ul><div class="hint">建议去「核心知识 / 考点速讲」补强上述知识点，再回到「百题精练」。</div></div></div>`;
+  }
+  html += r.results.map(res => {
+    const ok = res.is_correct;
+    return `<div class="q"><h4>[${res.topic} / ${res.subtopic}]</h4>
+      <div class="meta">你的作答：<b>${res.user_answer || "（空）"}</b> ｜ 标准答案：<b>${res.correct_answer}</b>
+        ｜ <span class="badge ${ok?'ok':'no'}">${ok?'✓ 正确':'✗ 错误'} ${res.score}/${res.max_score}</span></div>
+      <div class="result ${ok?'ok':'no'}">
+        <p><strong>解析：</strong>${res.analysis}</p>
+        ${res.suggestion?`<p><strong>建议：</strong>${res.suggestion}</p>`:""}
+        ${res.weak_knowledge?.length?`<p class="hint">薄弱点：${res.weak_knowledge.join("、")}</p>`:""}
+      </div></div>`;
+  }).join("");
+  return html;
+}
+
+// ================= 真题 =================
+$("#r-btn").onclick = async () => {
+  const level = +$("#r-level").value, q = $("#r-q").value.trim();
+  $("#real-list").innerHTML = "检索中…";
+  try {
+    const rows = await api(`/api/quiz/browse?level=${level}${q?`&q=${encodeURIComponent(q)}`:""}&limit=80`);
+    $("#real-list").innerHTML = rows.length ? rows.map(realItem).join("") : `<p class="hint">无结果。</p>`;
+    $$("#real-list .real-item").forEach(it => it.onclick = () => it.classList.toggle("open"));
+  } catch(e) { $("#real-list").innerHTML = `<p class="hint">${e.message}</p>`; }
+};
+function realItem(q) {
+  const opts = (q.options||[]).map(o => `<div>${o}</div>`).join("");
+  return `<div class="card real-item"><div><strong>[${q.topic} / ${q.subtopic}]</strong> ${q.stem}</div>
+    <div class="real-detail">
+      ${opts?`<div>${opts}</div>`:""}
+      <p><strong>标准答案：</strong>${q.answer}</p>
+      <p><strong>解析：</strong>${q.explanation || q.answer_detail || "—"}</p>
+      <p class="hint">来源：${q.source||"—"} ｜ 难度 ${q.difficulty}</p>
+    </div></div>`;
+}
+
+// ================= 框架梳理 =================
+$("#f-btn").onclick = async () => {
+  const level = +$("#f-level").value;
+  $("#framework-tree").innerHTML = "加载中…";
+  const r = await api(`/api/content/framework?level=${level}`);
+  const node = r.tree;
+  const render = n => `<li><strong>${n.name}</strong> <span class="hint">(${n.count})</span>${n.children?.length?`<ul>${n.children.map(render).join("")}</ul>`:""}</li>`;
+  $("#framework-tree").innerHTML = `<h3>${node.name}</h3><ul class="tree">${node.children.map(render).join("")}</ul><p class="hint">来源：${r.generated_by}</p>`;
+};
+
+// ================= 核心知识 =================
+$("#c-btn").onclick = async () => {
+  const level = +$("#c-level").value;
+  $("#core-list").innerHTML = "加载中…";
+  const rows = await api(`/api/content/core?level=${level}`);
+  $("#core-list").innerHTML = rows.length ? rows.map(c => `
+    <div class="kcard"><h4>${c.title}</h4>
+      <p>${c.summary}</p>
+      ${c.key_formulas?.length?`<div>${c.key_formulas.map(f=>`<span class="formula">${f}</span>`).join(" ")}</div>`:""}
+      ${c.common_pitfalls?.length?`<p class="hint">易错点：${c.common_pitfalls.join("；")}</p>`:""}
+      <p class="hint">${c.topic} / ${c.subtopic}</p></div>`).join("")
+    : `<p class="hint">暂无知识点卡片，可先在「百题精练」刷题生成。</p>`;
+};
+
+// ================= 考点速讲 =================
+$("#k-level").onchange = () => fillTopics($("#k-topic"), $("#k-level").value);
+fillTopics($("#k-topic"), 1);
+$("#k-btn").onclick = async () => {
+  const level = +$("#k-level").value, topic = $("#k-topic").value;
+  $("#quick-md").innerHTML = "生成中…";
+  const r = await api(`/api/content/quick?level=${level}${topic?`&topic=${encodeURIComponent(topic)}`:""}`);
+  $("#quick-md").innerHTML = md(r.content_markdown) + `<p class="hint">生成方式：${r.generated_by}</p>`;
+};
+
+// ================= 导学包 =================
+$("#g-btn").onclick = async () => {
+  const level = +$("#g-level").value;
+  $("#guide-md").innerHTML = "生成中…";
+  const r = await api(`/api/content/guide?level=${level}`);
+  $("#guide-md").innerHTML = md(r.content_markdown) + `<p class="hint">生成方式：${r.generated_by}</p>`;
+};
+
+// ================= AI 助教 =================
+const chatBox = $("#chat-box");
+let chatHistory = [];
+
+function chatAdd(role, text, sources) {
+  const div = document.createElement("div");
+  div.className = "msg " + role;
+  let html = `<div class="bubble">${md(text)}</div>`;
+  if (sources && sources.length) {
+    html += `<div class="srcs">` +
+      sources.map(s => `<span class="src">${s.title}${s.subtopic ? " / " + s.subtopic : ""}</span>`).join("") +
+      `</div>`;
+  }
+  div.innerHTML = html;
+  chatBox.appendChild(div);
+  chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+async function refreshChatMode() {
+  try {
+    const m = await api("/api/chat/mode");
+    $("#chat-mode").textContent = "对话模式：" + (m.mode === "llm"
+      ? "大模型在线（真人级中文答疑 + 资料库增强）"
+      : "本地检索（离线；在 .env 配置 LLM_API_KEY 后升级为「大模型」）");
+  } catch (e) {
+    $("#chat-mode").textContent = "对话模式：检测失败";
+  }
+}
+
+chatAdd("assistant", "你好，我是 CFA 金融宝典的 AI 助教 🤖。\n你可以问我任何 CFA 备考问题，我会基于你的资料库检索作答；配置大模型密钥后还能进行真人级讲解与举例。\n试试问我：「WACC 怎么算？」「什么是 duration？」「公司治理有哪些机制？」");
+
+async function sendChat() {
+  const input = $("#chat-input");
+  const text = input.value.trim();
+  if (!text) return;
+  chatAdd("user", text);
+  chatHistory.push({ role: "user", content: text });
+  input.value = "";
+  const typing = document.createElement("div");
+  typing.className = "msg assistant";
+  typing.innerHTML = `<div class="bubble typing">思考中…</div>`;
+  chatBox.appendChild(typing);
+  chatBox.scrollTop = chatBox.scrollHeight;
+  try {
+    const r = await api("/api/chat", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: text, history: chatHistory })
+    });
+    chatBox.removeChild(typing);
+    chatAdd("assistant", r.reply, r.sources);
+    chatHistory.push({ role: "assistant", content: r.reply });
+  } catch (e) {
+    chatBox.removeChild(typing);
+    chatAdd("assistant", "出错了：" + e.message);
+  }
+}
+
+$("#chat-send").onclick = sendChat;
+$("#chat-input").addEventListener("keydown", e => {
+  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendChat(); }
+});
+refreshChatMode();
+</script>
+</body>
+</html>

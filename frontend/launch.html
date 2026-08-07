@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CFA 金融宝典 · 启动</title>
+<style>
+  :root{
+    --navy:#1f3a5f; --blue:#2f6fed; --ink:#1f2733; --muted:#6b7280;
+    --bg:#f5f7fa; --card:#fff; --line:#e5e9f0;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;margin:0;}
+  body{
+    font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:linear-gradient(135deg,#1f3a5f 0%,#2f6fed 100%);
+    display:flex;align-items:center;justify-content:center;color:var(--ink);
+  }
+  .card{
+    background:var(--card);border-radius:18px;padding:40px 44px;width:min(460px,92vw);
+    box-shadow:0 18px 50px rgba(16,24,40,.25);text-align:center;
+    animation:rise .6s ease;
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
+  .logo{font-size:46px;line-height:1;}
+  h1{margin:14px 0 4px;font-size:26px;letter-spacing:1px;color:var(--navy);}
+  .en{color:var(--muted);font-size:13px;letter-spacing:.5px;margin-bottom:18px;}
+  .typed{min-height:46px;font-size:15px;color:var(--ink);line-height:1.6;margin:0 0 22px;}
+  .typed .cur{display:inline-block;width:2px;height:1.1em;background:var(--blue);
+    margin-left:2px;vertical-align:-2px;animation:blink 1s steps(1) infinite;}
+  @keyframes blink{50%{opacity:0;}}
+  .bar{height:6px;border-radius:999px;background:var(--line);overflow:hidden;margin:0 0 22px;}
+  .bar > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--navy),var(--blue));
+    animation:fill 1.6s ease forwards;}
+  @keyframes fill{to{width:100%;}}
+  .enter{
+    display:inline-block;text-decoration:none;background:var(--blue);color:#fff;
+    padding:12px 30px;border-radius:10px;font-size:16px;font-weight:600;cursor:pointer;
+    opacity:0;transform:translateY(6px);transition:.4s;pointer-events:none;
+  }
+  .enter.show{opacity:1;transform:none;pointer-events:auto;}
+  .enter:hover{filter:brightness(1.06);}
+  .foot{margin-top:18px;font-size:12px;color:var(--muted);}
+  .dots{margin-top:14px;font-size:12px;color:var(--muted);}
+  .dots b{color:var(--blue);}
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">📘</div>
+    <h1>CFA 金融宝典</h1>
+    <div class="en">CHARTERED FINANCIAL ANALYST · 智能学习平台</div>
+    <p class="typed"><span id="txt"></span><span class="cur"></span></p>
+    <div class="bar"><i></i></div>
+    <a class="enter" id="enter" href="index.html">进入系统 →</a>
+    <div class="dots">六大模块 · <b>框架梳理 / 百题精练 / 核心知识 / 考点速讲 / 真题 / 导学包</b></div>
+    <div class="foot">按级别随机组题 · 大模型判分 · 弱项诊断</div>
+  </div>
+
+<script>
+  // 启动打字机文案
+  const lines = [
+    "正在加载知识库…",
+    "按 CFA 一级 / 二级 / 三级 智能组题…",
+    "提交作答后由大模型判分并给出建议…",
+    "练 → 判 → 诊 → 学 → 再练，形成学习闭环。",
+  ];
+  const el = document.getElementById("txt");
+  let li = 0, ci = 0, deleting = false;
+  function tick(){
+    const full = lines[li];
+    el.textContent = deleting ? full.slice(0, ci--) : full.slice(0, ci++);
+    let delay = deleting ? 28 : 55;
+    if(!deleting && ci > full.length){
+      deleting = true; delay = 1100;
+    } else if(deleting && ci < 0){
+      deleting = false; li = (li + 1) % lines.length; ci = 0; delay = 350;
+    }
+    setTimeout(tick, delay);
+  }
+  tick();
+
+  // 进度条结束后亮起「进入」按钮
+  setTimeout(() => document.getElementById("enter").classList.add("show"), 1700);
+</script>
+</body>
+</html>
