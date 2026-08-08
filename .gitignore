@@ -2,5 +2,18 @@
 __pycache__/
 *.pyc
 .env
+*.env.*
+!.env.example
 *.db
 .DS_Store
+
+# Vue 脚手架残留（与本项目单文件前端无关）
+frontend/dist/
+frontend/node_modules/
+
+# 本地辅助脚本（仅用于在本机生成 bat/vbs，不入库）
+gen_bat.py
+gen_vbs.py
+
+# 日志
+*.log

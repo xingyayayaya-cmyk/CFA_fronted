@@ -1,8 +1,7 @@
 @echo off
-chcp 65001 >nul
 REM ============================================================
-REM  CFA é‡‘èžå®å…¸ - Windows ä¸€é”®å¯åŠ¨å™¨
-REM  åŒå‡»æ­¤æ–‡ä»¶å¯åŠ¨æœåŠ¡å™¨å¹¶è‡ªåŠ¨æ‰“å¼€æµè§ˆå™¨ã€‚
+REM  CFA ½ðÈÚ±¦µä - Windows Ò»¼üÆô¶¯Æ÷
+REM  Ë«»÷´ËÎÄ¼þÆô¶¯·þÎñÆ÷²¢×Ô¶¯´ò¿ªä¯ÀÀÆ÷¡£
 REM ============================================================
 cd /d "%~dp0"
 
@@ -12,62 +11,62 @@ set "VENV_PIP=%PROJECT_DIR%.venv\Scripts\pip.exe"
 set "VENV_UVICORN=%PROJECT_DIR%.venv\Scripts\uvicorn.exe"
 
 echo =========================================
-echo   CFA é‡‘èžå®å…¸ å¯åŠ¨å™¨
+echo   CFA ½ðÈÚ±¦µä Æô¶¯Æ÷
 echo =========================================
 echo.
 
-REM ---- æ£€æŸ¥æ˜¯å¦å·²æœ‰å¯ç”¨çš„è™šæ‹ŸçŽ¯å¢ƒ ----
+REM ---- ¼ì²éÊÇ·ñÒÑÓÐ¿ÉÓÃµÄÐéÄâ»·¾³ ----
 if not exist "%VENV_PY%" (
-    echo [é¦–æ¬¡å¯åŠ¨] æœªæ£€æµ‹åˆ° .venvï¼Œæ­£åœ¨åˆ›å»ºè™šæ‹ŸçŽ¯å¢ƒ...
+    echo [Ê×´ÎÆô¶¯] Î´¼ì²âµ½ .venv£¬ÕýÔÚ´´½¨ÐéÄâ»·¾³...
     python -m venv .venv
     if errorlevel 1 (
-        echo [é”™è¯¯] åˆ›å»ºè™šæ‹ŸçŽ¯å¢ƒå¤±è´¥ã€‚è¯·ç¡®è®¤ç³»ç»Ÿå·²å®‰è£… Python 3.10-3.12ï¼Œå¹¶å·²åŠ å…¥ PATHã€‚
-        echo å®‰è£…åœ°å€ï¼šhttps://www.python.org/downloads/
+        echo [´íÎó] ´´½¨ÐéÄâ»·¾³Ê§°Ü¡£ÇëÈ·ÈÏÏµÍ³ÒÑ°²×° Python 3.10-3.12£¬²¢ÒÑ¼ÓÈë PATH¡£
+        echo °²×°µØÖ·£ºhttps://www.python.org/downloads/
         pause
         exit /b 1
     )
 )
 
-REM ---- å®‰è£…/æ£€æŸ¥ä¾èµ– ----
+REM ---- °²×°/¼ì²éÒÀÀµ ----
 if not exist "%VENV_UVICORN%" (
-    echo [é¦–æ¬¡å¯åŠ¨] æ­£åœ¨å®‰è£…ä¾èµ–ï¼Œè¯·ç¨å€™ï¼ˆçº¦ 1-3 åˆ†é’Ÿï¼‰...
+    echo [Ê×´ÎÆô¶¯] ÕýÔÚ°²×°ÒÀÀµ£¬ÇëÉÔºò£¨Ô¼ 1-3 ·ÖÖÓ£©...
     "%VENV_PIP%" install -r requirements.txt
     if errorlevel 1 (
-        echo [é”™è¯¯] å®‰è£…ä¾èµ–å¤±è´¥ã€‚
+        echo [´íÎó] °²×°ÒÀÀµÊ§°Ü¡£
         pause
         exit /b 1
     )
 )
 
-REM ---- ç”Ÿæˆç¤ºä¾‹é¢˜åº“ï¼ˆè‹¥è¿˜æ²¡æœ‰ï¼‰----
+REM ---- Éú³ÉÊ¾ÀýÌâ¿â£¨Èô»¹Ã»ÓÐ£©----
 if not exist "data\questions\level1.jsonl" (
-    echo [é¦–æ¬¡å¯åŠ¨] æ­£åœ¨ç”Ÿæˆç¤ºä¾‹é¢˜åº“...
+    echo [Ê×´ÎÆô¶¯] ÕýÔÚÉú³ÉÊ¾ÀýÌâ¿â...
     "%VENV_PY%" ai\seed_mock_data.py
     if errorlevel 1 (
-        echo [è­¦å‘Š] ç”Ÿæˆç¤ºä¾‹é¢˜åº“å¤±è´¥ï¼Œç»§ç»­å°è¯•å¯åŠ¨...
+        echo [¾¯¸æ] Éú³ÉÊ¾ÀýÌâ¿âÊ§°Ü£¬¼ÌÐø³¢ÊÔÆô¶¯...
     )
 )
 
 echo.
-echo æ­£åœ¨å¯åŠ¨ CFA æœåŠ¡å™¨ï¼šhttp://localhost:8000
+echo ÕýÔÚÆô¶¯ CFA ·þÎñÆ÷£ºhttp://localhost:8000
 
-REM ---- åœ¨æ–°çª—å£å¯åŠ¨ uvicornï¼ˆä¿æŒè¿è¡Œï¼‰----
-start "CFA Server" cmd /k "cd /d ""%PROJECT_DIR%"" && call .venv\Scripts\activate.bat && python -m uvicorn app.main:app --host 127.0.0.1 --port 8000"
+REM ---- ÔÚÐÂ´°¿ÚÆô¶¯ uvicorn£¨±£³ÖÔËÐÐ£©£¬Ö±½ÓÓÃ venv ÀïµÄ python£¬²»ÒÀÀµ activate ----
+start "CFA Server" cmd /k "cd /d ""%PROJECT_DIR%"" && ""%VENV_PY%"" -m uvicorn app.main:app --host 127.0.0.1 --port 8000"
 
 echo.
-echo ç­‰å¾…æœåŠ¡å™¨å¯åŠ¨...
+echo µÈ´ý·þÎñÆ÷Æô¶¯...
 timeout /t 4 /nobreak >nul
 
-REM ---- æ‰“å¼€æµè§ˆå™¨ ----
+REM ---- ´ò¿ªä¯ÀÀÆ÷ ----
 start "" "http://localhost:8000/launch.html"
 
 echo.
 echo =========================================
-echo   å¯åŠ¨å®Œæˆï¼æµè§ˆå™¨åº”å·²æ‰“å¼€ã€‚
-echo   å¦‚æžœæµè§ˆå™¨æ²¡å¼¹å‡ºï¼Œè¯·æ‰‹åŠ¨è®¿é—®ï¼š
+echo   Æô¶¯Íê³É£¡ä¯ÀÀÆ÷Ó¦ÒÑ´ò¿ª¡£
+echo   Èç¹ûä¯ÀÀÆ÷Ã»µ¯³ö£¬ÇëÊÖ¶¯·ÃÎÊ£º
 echo   http://localhost:8000/launch.html
 echo.
-echo   ä¿æŒä¸Šé¢çš„ "CFA Server" é»‘çª—å£å¼€ç€ï¼Œç½‘ç«™æ‰èƒ½è®¿é—®ã€‚
-echo   å…³é—­ "CFA Server" çª—å£å³å¯åœæ­¢æœåŠ¡ã€‚
+echo   ±£³ÖÉÏÃæµÄ "CFA Server" ºÚ´°¿Ú¿ª×Å£¬ÍøÕ¾²ÅÄÜ·ÃÎÊ¡£
+echo   ¹Ø±Õ "CFA Server" ´°¿Ú¼´¿ÉÍ£Ö¹·þÎñ¡£
 echo =========================================
 pause

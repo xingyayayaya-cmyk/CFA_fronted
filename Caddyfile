@@ -1,0 +1,8 @@
+# CFA 金融宝典 · Caddy 反代配置（自动 HTTPS / Let's Encrypt）
+# 把 your-domain.com 换成你的真实域名；Caddy 会自动申请并续期证书。
+your-domain.com {
+    encode gzip
+
+    # 静态资源与 API 都由同一个 FastAPI 服务托管（方案 A：一体）
+    reverse_proxy 127.0.0.1:8000
+}

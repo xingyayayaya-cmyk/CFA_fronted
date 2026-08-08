@@ -1,15 +1,12 @@
 services:
-  backend:
+  cfa:
     build: .
+    container_name: cfa-bible
+    restart: unless-stopped
+    # 只监听本机回环，由 Caddy/Nginx 反代出去（更安全）
     ports:
-      - "8000:8000"
-    environment:
-      - KNOWLEDGE_DIR=/data/questions
-      - LLM_PROVIDER=${LLM_PROVIDER:-mock}
-      - LLM_API_KEY=${LLM_API_KEY:-}
-      - LLM_BASE_URL=${LLM_BASE_URL:-https://api.openai.com/v1}
-      - LLM_MODEL=${LLM_MODEL:-gpt-4o-mini}
+      - "127.0.0.1:8000:8000"
+    env_file:
+      - .env            # 服务器上手动创建的 .env（含真实密钥）
     volumes:
-      # 真实资料挂载（按需替换为本机 Database1.0 路径）
-      - ./data:/data
-    command: sh -c "python ai/seed_mock_data.py && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+      - ./data:/app/data   # 持久化题库与数据库，容器重建不丢
